@@ -4,102 +4,152 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مسار | خارطة طريقك للتوظيف، التعليم، الثقافة، وتربية الأبناء</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #0f3d5e;
-      --primary-light: #1a5b88;
-      --accent: #d97706;
-      --accent-soft: #fef3c7;
-      --teal: #0d9488;
-      --bg: #f4f7fa;
-      --surface: #ffffff;
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --shadow: 0 8px 24px rgba(15, 61, 94, 0.08);
-      --radius: 16px;
-    }
-
-    body.dark {
-      --primary: #38bdf8;
-      --primary-light: #0284c7;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.15);
-      --teal: #2dd4bf;
-      --bg: #0b1320;
-      --surface: #131f33;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #23334d;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      padding-bottom: 90px;
-      transition: background 0.3s, color 0.3s;
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: #f4f7fa;
+      color: #1e293b;
+      line-height: 1.7;
     }
-
+    body.dark {
+      background-color: #0b1320;
+      color: #f1f5f9;
+    }
     header {
-      background: linear-gradient(135deg, #0b2c44 0%, #164e78 60%, #0d9488 100%);
-      color: #fff;
-      padding: 20px 16px 28px;
-      border-bottom-left-radius: 26px;
-      border-bottom-right-radius: 26px;
-      box-shadow: 0 10px 30px rgba(11, 44, 68, 0.25);
+      background: linear-gradient(135deg, #0f3d5e, #1a5b88);
+      color: #ffffff;
+      padding: 25px 20px;
+      text-align: center;
       position: relative;
+      border-bottom: 4px solid #d97706;
     }
-
-    .top-bar {
-      max-width: 1000px;
-      margin: 0 auto 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 800;
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
-    }
-
-    .brand h1 {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
-
-    .brand span {
-      font-size: 12px;
-      opacity: 0.85;
-      display: block;
-    }
-
     .theme-btn {
-      background: rgba(
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #d97706;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+    .hero {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 61, 94, 0.08);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    body.dark .hero, body.dark .card {
+      background: #131f33;
+      border-color: #23334d;
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #d97706;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+      border-right: 6px solid #0d9488;
+      box-shadow: 0 4px 12px rgba(15, 61, 94, 0.05);
+    }
+    .card h3 {
+      margin: 0 0 8px 0;
+      color: #0f3d5e;
+      font-size: 19px;
+    }
+    body.dark .card h3 {
+      color: #38bdf8;
+    }
+    .btn {
+      display: inline-block;
+      background: #0d9488;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="theme-btn" onclick="toggleTheme()">تغيير المظهر 🌓</button>
+    <h1>منصة مسار (Masar)</h1>
+    <p>خارطة طريقك للتوظيف، التعليم، الثقافة، وتربية الأبناء</p>
+    <small>إشراف وتأليف: A-Mamdouh Mohamed</small>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <span class="badge">الإصدار المحدث 2027</span>
+      <h2>أهلاً بك في منصة مسار الشاملة</h2>
+      <p>ابدأ رحلتك في اكتساب مهارات سوق العمل الحقيقية، تطوير ثقافتك، وبناء جيل واعٍ.</p>
+    </div>
+
+    <div class="card">
+      <h3>💼 التوظيف الحقيقي</h3>
+      <p>فرص عمل ومشاريع عمل حر موثوقة مرتبطة مباشرة بالكورسات والمهارات التي تتقنها.</p>
+      <button class="btn" onclick="alert('قسم التوظيف: جاري عرض أحدث الفرص المتاحة.')">استكشف الوظائف</button>
+    </div>
+
+    <div class="card">
+      <h3>🎓 التعليم المستمر والكورسات</h3>
+      <p>مسارات تدريبية عملية في البرمجة، التسويق، التصميم، اللغات، وريادة الأعمال.</p>
+      <button class="btn" onclick="alert('قسم التعليم: اختر مسارك التدريبي الآن.')">ابدأ التعلم</button>
+    </div>
+
+    <div class="card">
+      <h3>📚 الثقافة والمكتبة</h3>
+      <p>أهم كتب تطوير الذات والنجاح مقروءة ومسموعة، وعلى رأسها كتاب (قصة كفاح ونجاح).</p>
+      <button class="btn" onclick="alert('المكتبة: متاح للقراءة والاستماع.')">تصفح المكتبة</button>
+    </div>
+
+    <div class="card">
+      <h3>👨‍👩‍👧‍👦 تربية الأبناء</h3>
+      <p>دليل التربية الإيجابية الحديثة وأدوات تفاعلية آمنة لتنمية مهارات الأطفال.</p>
+      <button class="btn" onclick="alert('قسم الأسرة: دليلك لتربية جيل مبدع.')">دليل التربية</button>
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة © 2027 — منصة مسار | A-Mamdouh Mohamed
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      var b = document.body;
+      b.className = (b.className === "dark") ? "" : "dark";
+    }
+  </script>
+</body>
+</html>
