@@ -1,1082 +1,842 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة قصة نجاح | A-Mamdouh Mohamed</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cairo & Amiri for Arabic Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                        serif: ['Amiri', 'serif'],
-                    },
-                    colors: {
-                        royal: {
-                            950: '#090d24',
-                            900: '#0f163a',
-                            800: '#182254',
-                            700: '#243173',
-                        },
-                        gold: {
-                            300: '#fde08d',
-                            400: '#f5c754',
-                            500: '#d4a331',
-                            600: '#b38219',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #090d24;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-        .font-amiri {
-            font-family: 'Amiri', serif;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f163a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #243173;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #d4a331;
-        }
-        .gold-gradient {
-            background: linear-gradient(135deg, #fde08d 0%, #d4a331 50%, #b38219 100%);
-        }
-        .gold-text {
-            background: linear-gradient(135deg, #fde08d 0%, #f5c754 50%, #d4a331 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .royal-card {
-            background: linear-gradient(145deg, rgba(24, 34, 84, 0.85), rgba(15, 22, 58, 0.95));
-            border: 1px solid rgba(212, 163, 49, 0.2);
-            backdrop-filter: blur(10px);
-        }
-        .royal-card:hover {
-            border-color: rgba(212, 163, 49, 0.5);
-        }
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 15px rgba(212, 163, 49, 0.25); }
-            50% { box-shadow: 0 0 28px rgba(212, 163, 49, 0.55); }
-        }
-        .glow-gold {
-            animation: pulseGlow 3s infinite;
-        }
-        .hide-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .hide-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسار | خارطة طريقك للتوظيف، التعليم، الثقافة، وتربية الأبناء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f294a;       /* أزرق كحلي فخم */
+      --primary-light: #1e40af;
+      --accent: #0d9488;        /* فيروزي حيوي */
+      --gold: #d97706;          /* ذهبي للتميز */
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 41, 74, 0.08);
+    }
+
+    body.dark-mode {
+      --bg-main: #0b1120;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-light: #0284c7;
+      --accent: #2dd4bf;
+      --gold: #fbbf24;
+      --border: #334155;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.3s, color 0.3s;
+      padding-bottom: 85px;
+    }
+
+    /* الهيدر العلوي */
+    header {
+      background: linear-gradient(135deg, #0f294a 0%, #134e4a 100%);
+      color: #ffffff;
+      padding: 20px 16px 28px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 8px 20px rgba(15, 41, 74, 0.2);
+    }
+
+    .top-bar {
+      max-width: 1000px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #0f294a;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4);
+    }
+
+    .brand-title h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title span {
+      font-size: 11px;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .hero-desc {
+      max-width: 1000px;
+      margin: 0 auto 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #e2e8f0;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 10px 14px;
+      border-radius: 14px;
+      border-right: 4px solid #fbbf24;
+    }
+
+    .search-box {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      border-radius: 16px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    .search-box span {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: #64748b;
+    }
+
+    /* الحاوية الرئيسية */
+    main {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* أزرار الفلترة والإضافة */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, var(--accent), #0f766e);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* شبكة الكروت */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: rgba(13, 148, 136, 0.12);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .card-badge.gold {
+      background: rgba(217, 119, 6, 0.14);
+      color: var(--gold);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-outline.saved {
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* شريط التقدم للكورسات */
+    .progress-wrap {
+      margin-bottom: 12px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.3s;
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 100;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 12px;
+      transition: 0.2s;
+    }
+
+    .nav-item span.icon {
+      font-size: 20px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: rgba(13, 148, 136, 0.1);
+    }
+
+    /* النوافذ المنبثقة (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      color: var(--text-main);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 22px;
+      padding: 22px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 14px;
+    }
+
+    footer.founder-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 30px;
+      padding: 12px;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col items-center bg-royal-950 text-slate-100 selection:bg-gold-500 selection:text-royal-950">
+<body>
 
-    <!-- Main Mobile-First App Shell -->
-    <div id="app-shell" class="w-full max-w-2xl min-h-screen bg-royal-900 shadow-2xl border-x border-gold-500/20 flex flex-col relative pb-24">
-        
-        <!-- Top App Header -->
-        <header class="sticky top-0 z-30 bg-royal-950/90 backdrop-blur-md border-b border-gold-500/20 px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-royal-950 shadow-lg">
-                    <i class="fa-solid fa-crown text-lg"></i>
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white">
-                        قصة نجاح <span class="text-xs font-semibold text-gold-400 block sm:inline sm:mr-1">| A-Mamdouh Mohamed</span>
-                    </h1>
-                    <p class="text-[11px] text-slate-400 mt-0.5">التعلم • التربية • المعرفة • التوظيف الحقيقي</p>
-                </div>
-            </div>
-
-            <!-- Smart CV & Points Pill -->
-            <button onclick="openSmartCVModal()" class="flex items-center gap-2 bg-royal-800 hover:bg-royal-700 border border-gold-500/40 rounded-full px-3 py-1.5 transition active:scale-95">
-                <div class="text-right">
-                    <div class="text-[10px] text-gold-300 font-bold leading-none">سيرتك الذكية</div>
-                    <div class="text-xs font-extrabold text-white mt-0.5"><span id="header-cv-score">40</span>% جاهزية</div>
-                </div>
-                <div class="w-7 h-7 rounded-full bg-gold-500/20 border border-gold-400 flex items-center justify-center text-gold-400 text-xs font-bold">
-                    <i class="fa-solid fa-id-card-clip"></i>
-                </div>
-            </button>
-        </header>
-
-        <!-- Audio Player Bar (Hidden until user plays book audio) -->
-        <div id="audio-bar" class="hidden sticky top-[61px] z-20 bg-gradient-to-r from-royal-800 via-royal-700 to-royal-800 border-b border-gold-400/40 px-4 py-2.5 flex items-center justify-between shadow-lg">
-            <div class="flex items-center gap-3 overflow-hidden">
-                <button onclick="toggleAudioPlay()" id="audio-play-btn" class="w-8 h-8 rounded-full gold-gradient text-royal-950 flex items-center justify-center shrink-0 shadow">
-                    <i class="fa-solid fa-pause text-xs"></i>
-                </button>
-                <div class="truncate">
-                    <p class="text-xs font-bold text-gold-300 truncate" id="audio-title">قصة نجاح: الفصل الأول - نقطة الصفر</p>
-                    <p class="text-[10px] text-slate-300">بصوت: A-Mamdouh Mohamed • النسخة الصوتية 2027</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-                <span id="audio-timer" class="text-[11px] font-mono text-gold-300">01:24 / 12:40</span>
-                <button onclick="closeAudioBar()" class="text-slate-400 hover:text-white p-1">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">م</div>
+        <div class="brand-title">
+          <h1>مسار</h1>
+          <span>تطوير وإشراف: A-Mamdouh Mohamed</span>
         </div>
-
-        <!-- Main Dynamic Content Container -->
-        <main id="main-content" class="flex-1 p-4 space-y-6">
-            <!-- Sections will be injected dynamically by JS -->
-        </main>
-
-        <!-- Bottom Navigation Bar (5 Core Tabs) -->
-        <nav class="fixed bottom-0 w-full max-w-2xl z-30 bg-royal-950/95 backdrop-blur-lg border-t border-gold-500/30 px-2 py-2 flex justify-around items-center shadow-[0_-10px_25px_rgba(0,0,0,0.5)]">
-            <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition text-gold-400 bg-gold-500/10">
-                <i class="fa-solid fa-house text-base"></i>
-                <span class="text-[11px] font-bold">الرئيسية</span>
-            </button>
-            <button onclick="switchTab('courses')" data-tab="courses" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">
-                <i class="fa-solid fa-graduation-cap text-base"></i>
-                <span class="text-[11px] font-semibold">الكورسات</span>
-            </button>
-            <button onclick="switchTab('family')" data-tab="family" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">
-                <i class="fa-solid fa-children text-base"></i>
-                <span class="text-[11px] font-semibold">الأسرة والطفل</span>
-            </button>
-            <button onclick="switchTab('library')" data-tab="library" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">
-                <i class="fa-solid fa-book-open text-base"></i>
-                <span class="text-[11px] font-semibold">المكتبة</span>
-            </button>
-            <button onclick="switchTab('jobs')" data-tab="jobs" class="nav-btn relative flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">
-                <span id="jobs-badge" class="absolute top-1 left-2 w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <i class="fa-solid fa-briefcase text-base"></i>
-                <span class="text-[11px] font-semibold">فرص العمل</span>
-            </button>
-        </nav>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openSavedModal()" title="المحفوظات">⭐</button>
+        <button class="icon-btn" onclick="toggleDarkMode()" id="themeBtn" title="تغيير المظهر">🌙</button>
+      </div>
     </div>
 
-    <!-- Reusable Modal Overlay -->
-    <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div id="modal-box" class="bg-royal-900 border border-gold-500/40 rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
-            <div class="px-5 py-4 bg-royal-950 border-b border-gold-500/20 flex items-center justify-between">
-                <h3 id="modal-title" class="text-base font-extrabold text-gold-400">عنوان النافذة</h3>
-                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-royal-800 text-slate-300 hover:text-white flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
+    <div class="hero-desc">
+      مسار — ليس مجرد تطبيق، بل خارطة طريق متكاملة للتوظيف، التعليم المستمر، الثقافة، وبناء جيل واعٍ.
+    </div>
+
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" oninput="renderContent()" placeholder="ابحث عن وظيفة، كورس، كتاب، أو نصيحة تربية..." />
+    </div>
+  </header>
+
+  <main>
+    <div class="section-header">
+      <h2 id="sectionTitle">💼 فرص العمل الحقيقية</h2>
+      <button class="add-btn" id="addActionBtn" onclick="openAddJobModal()">➕ أضف وظيفة جديدة</button>
+    </div>
+
+    <div class="chips" id="filterChips"></div>
+
+    <div class="grid" id="cardsGrid"></div>
+
+    <footer class="founder-note">
+      جميع الحقوق محفوظة لمنصة <strong>مسار</strong> © 2027 — مبادرة A-Mamdouh Mohamed
+    </footer>
+  </main>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('jobs', this)">
+      <span class="icon">💼</span>
+      <span>التوظيف</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('courses', this)">
+      <span class="icon">🎓</span>
+      <span>التعليم</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('books', this)">
+      <span class="icon">📚</span>
+      <span>المكتبة</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('parenting', this)">
+      <span class="icon">👨‍👩‍👧‍👦</span>
+      <span>تربية الأبناء</span>
+    </button>
+  </nav>
+
+  <!-- نافذة عرض التفاصيل أو القراءة -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">عنوان</h3>
+        <button class="close-modal" onclick="closeModal('detailModal')">✖</button>
+      </div>
+      <div id="modalBody" style="line-height: 1.8; font-size: 14.5px; margin-bottom: 16px;"></div>
+      <div class="card-actions" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة وظيفة جديدة -->
+  <div class="modal-backdrop" id="addJobModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>➕ إضافة فرصة عمل جديدة</h3>
+        <button class="close-modal" onclick="closeModal('addJobModal')">✖</button>
+      </div>
+      <div class="form-group">
+        <label>المسمى الوظيفي</label>
+        <input type="text" id="jobTitleInput" placeholder="مثال: محاسب مالي / مصمم جرافيك" />
+      </div>
+      <div class="form-group">
+        <label>اسم الشركة أو الجهة</label>
+        <input type="text" id="jobCompanyInput" placeholder="مثال: شركة النور للتجارة" />
+      </div>
+      <div class="form-group">
+        <label>المجال</label>
+        <select id="jobCatInput">
+          <option value="إدارة ومحاسبة">إدارة ومحاسبة</option>
+          <option value="تقنية وبرمجة">تقنية وبرمجة</option>
+          <option value="مبيعات وتسويق">مبيعات وتسويق</option>
+          <option value="عمل عن بُعد">عمل عن بُعد</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>المحافظة / الراتب المتوقع</label>
+        <input type="text" id="jobLocationInput" placeholder="مثال: القاهرة - 8500 ج.م" />
+      </div>
+      <div class="form-group">
+        <label>تفاصيل الوظيفة وطريقة التواصل</label>
+        <textarea id="jobDescInput" rows="3" placeholder="اكتب الشروط ورقم الواتساب أو الإيميل للتقديم..."></textarea>
+      </div>
+      <button class="btn-primary" style="width: 100%; padding: 12px;" onclick="saveNewJob()">نشر الوظيفة الآن في مسار</button>
+    </div>
+  </div>
+
+  <!-- نافذة المحفوظات -->
+  <div class="modal-backdrop" id="savedModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⭐ عناصر محفوظة في مفضلتك</h3>
+        <button class="close-modal" onclick="closeModal('savedModal')">✖</button>
+      </div>
+      <div id="savedList"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentTab = 'jobs';
+    let currentFilter = 'الكل';
+    let savedItems = JSON.parse(localStorage.getItem('masar_saved') || '[]');
+    let courseProgress = JSON.parse(localStorage.getItem('masar_progress') || '{}');
+
+    const defaultJobs = [
+      { id: 'j1', cat: 'تقنية وبرمجة', title: 'مطور واجهات مواقع (Frontend)', company: 'تقنية المستقبل', meta: 'القاهرة / عن بُعد • 12,000 ج.م', desc: 'مطلوب مطور يجيد HTML, CSS, JavaScript للعمل على منصات تعليمية وتجارية حديثة. التقديم عبر إرسال سابقة الأعمال.' },
+      { id: 'j2', cat: 'إدارة ومحاسبة', title: 'محاسب مالي حديث التخرج', company: 'مجموعة الدلتا الصناعية', meta: 'الإسكندرية • 7,500 ج.م', desc: 'مطلوب بكالوريوس تجارة وإجادة برنامج Excel للعمل في الإدارة المالية بمقر الشركة.' },
+      { id: 'j3', cat: 'مبيعات وتسويق', title: 'أخصائي تسويق إلكتروني وإعلانات', company: 'وكالة إبداع ميديا', meta: 'الجيزة • 9,000 ج.م + عمولة', desc: 'إدارة حملات فيسبوك وإنستجرام وتحليل النتائج وزيادة المبيعات للمتاجر الإلكترونية.' },
+      { id: 'j4', cat: 'عمل عن بُعد', title: 'مدخل بيانات وخدمة عملاء أونلاين', company: 'منصة تواصل', meta: 'من المنزل • 6,000 ج.م', desc: 'الرد على استفسارات العملاء وتحديث قاعدة البيانات يومياً لمدة 6 ساعات من المنزل.' }
+    ];
+
+    let jobsData = JSON.parse(localStorage.getItem('masar_jobs')) || defaultJobs;
+
+    const coursesData = [
+      { id: 'c1', cat: 'برمجة وتقنية', title: 'أساسيات بناء المواقع والتطبيقات من الصفر', meta: '12 درس • مستوى مبتدئ', desc: 'تعلم خطوة بخطوة كيف تصمم وتبرمج موقعك الأول وتنشره على الإنترنت مجاناً بدون تعقيد.' },
+      { id: 'c2', cat: 'لغات', title: 'الإنجليزي العملي لسوق العمل والمقابلات', meta: '15 درس • تفاعلي', desc: 'أهم المصطلحات والجمل المستخدمة في مقابلات التوظيف ورسائل البريد الإلكتروني الاحترافية.' },
+      { id: 'c3', cat: 'مهارات مهنية', title: 'إتقان Excel وتحليل البيانات للشركات', meta: '10 دروس • عملي', desc: 'احترف المعادلات والجداول المحورية والتقارير المالية التي يطلبها كل أصحاب الأعمال.' },
+      { id: 'c4', cat: 'تسويق', title: 'التسويق الرقمي وبناء العلامة التجارية', meta: '8 دروس • شامل', desc: 'كيف تسوّق لأي مشروع أو منتج بميزانية محدودة وتصل للجمهور المستهدف بدقة.' }
+    ];
+
+    const booksData = [
+      { id: 'b1', cat: 'تطوير الذات', title: 'العادات الذرية — جيمس كلير', meta: 'ملخص تطبيقي • 10 دقائق قراءة', desc: 'كيف تصنع تغييرات صغيرة بنسبة 1% يومياً لتقودك إلى نتائج مذهلة في حياتك وعملك، وكيف تتخلص من العادات السلبية بذكاء.' },
+      { id: 'b2', cat: 'ريادة أعمال', title: 'الأب الغني والأب الفقير — روبرت كيوساكي', meta: 'ثقافة مالية • 12 دقيقة قراءة', desc: 'الفرق الجوهري بين العمل من أجل المال، وبين جعل المال يعمل من أجلك عبر بناء الأصول والاستثمار الذكي.' },
+      { id: 'b3', cat: 'إدارة الوقت', title: 'ابدأ بالأهم ولو كان صعباً — براين تريسي', meta: 'إنتاجية • 8 دقائق قراءة', desc: '21 قاعدة عملية للقضاء على التسويف وإنجاز المهام الكبرى في وقت قياسي وبأعلى تركيز.' },
+      { id: 'b4', cat: 'فكر وثقافة', title: 'مقدمة ابن خلدون (مختارات)', meta: 'تراث وفكر • 15 دقيقة قراءة', desc: 'قراءة مبسطة في قوانين العمران البشري، وأسباب نهضة الأمم والمجتمعات وسقوطها.' }
+    ];
+
+    const parentingData = [
+      { id: 'p1', cat: 'الطفولة المبكرة (2-6 سنوات)', title: 'كيف تبني ثقة طفلك بنفسه دون دلال مفرط؟', meta: 'دليل عملي للوالدين', desc: 'الطفل في هذه المرحلة يكتشف العالم؛ شجعه على المحاولة والخطأ الآمن، امدح مجهوده لا ذكاءه فقط، واستمع لأسئلته باهتمام.' },
+      { id: 'p2', cat: 'سن المدرسة (7-12 سنة)', title: 'حبب طفلك في القراءة والتعلم بعيداً عن الشاشات', meta: 'تنمية مهارات', desc: 'خصص 20 دقيقة يومياً للقراءة المشتركة قبل النوم، واجعل الكتاب مكافأة محببة، وقلل وقت الهاتف تدريجياً ببدائل حركية.' },
+      { id: 'p3', cat: 'المراهقة (13-18 سنة)', title: 'فن الحوار مع المراهق وكسب صداقته', meta: 'تواصل أسري', desc: 'في سن المراهقة يحتاج ابنك إلى مستمع ومستشار لا محقق؛ تجنب اللوم المباشر أمام الآخرين وامنحه مساحة من المسؤولية.' },
+      { id: 'p4', cat: 'القيم والأخلاق', title: 'غرس الصدق والأمانة والمسؤولية بالقدوة', meta: 'بناء جيل واعٍ', desc: 'الأبناء يقلدون أفعال الوالدين أكثر مما يسمعون نصائحهم؛ التزامك بوعدك وهدوؤك وقت الغضب هو الدرس الأقوى لطفلك.' }
+    ];
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      currentFilter = 'الكل';
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+
+      const titles = {
+        jobs: '💼 فرص العمل الحقيقية',
+        courses: '🎓 مسارات التعليم والكورسات',
+        books: '📚 مكتبة الثقافة وأمهات الكتب',
+        parenting: '👨‍👩‍👧‍👦 دليل تربية الأبناء وبناء جيل واعٍ'
+      };
+      document.getElementById('sectionTitle').textContent = titles[tab];
+      document.getElementById('addActionBtn').style.display = tab === 'jobs' ? 'flex' : 'none';
+      renderChips();
+      renderContent();
+    }
+
+    function getCurrentList() {
+      if (currentTab === 'jobs') return jobsData;
+      if (currentTab === 'courses') return coursesData;
+      if (currentTab === 'books') return booksData;
+      return parentingData;
+    }
+
+    function renderChips() {
+      const list = getCurrentList();
+      const cats = ['الكل', ...new Set(list.map(item => item.cat))];
+      const container = document.getElementById('filterChips');
+      container.innerHTML = cats.map(c => `
+        <button class="chip ${c === currentFilter ? 'active' : ''}" onclick="setFilter('${c}')">${c}</button>
+      `).join('');
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      renderChips();
+      renderContent();
+    }
+
+    function renderContent() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const list = getCurrentList();
+      const filtered = list.filter(item => {
+        const matchCat = currentFilter === 'الكل' || item.cat === currentFilter;
+        const matchSearch = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || (item.company && item.company.toLowerCase().includes(query));
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById('cardsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 30px; color: var(--text-muted);">لا توجد نتائج مطابقة لبحثك حالياً.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isSaved = savedItems.some(s => s.id === item.id);
+        const prog = courseProgress[item.id] || 0;
+        let actionLabel = 'التفاصيل والتقديم';
+        if (currentTab === 'courses') actionLabel = prog > 0 ? 'متابعة الكورس' : 'ابدأ التعلم';
+        if (currentTab === 'books') actionLabel = 'اقرأ واستمع';
+        if (currentTab === 'parenting') actionLabel = 'قراءة الدليل';
+
+        return `
+          <div class="card">
+            <div>
+              <span class="card-badge ${currentTab === 'books' || currentTab === 'parenting' ? 'gold' : ''}">${item.cat}</span>
+              <h3>${item.title}</h3>
+              ${item.company ? `<div style="font-size:13px; font-weight:700; color:var(--accent); margin-bottom:6px;">🏢 ${item.company}</div>` : ''}
+              <p>${item.desc.substring(0, 105)}...</p>
+              ${currentTab === 'courses' ? `
+                <div class="progress-wrap">
+                  <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
+                    <span>نسبة الإنجاز</span>
+                    <span>${prog}%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:${prog}%"></div></div>
+                </div>
+              ` : ''}
+            </div>
+            <div>
+              <div class="card-meta">
+                <span>${item.meta}</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-primary" onclick="openDetail('${item.id}')">${actionLabel}</button>
+                <button class="btn-outline ${isSaved ? 'saved' : ''}" onclick="toggleSave('${item.id}')" title="حفظ">
+                  ${isSaved ? '⭐ محفوظ' : '☆'}
                 </button>
+              </div>
             </div>
-            <div id="modal-body" class="p-5 overflow-y-auto space-y-4 text-sm leading-relaxed">
-                <!-- Dynamic modal body -->
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDetail(id) {
+      const all = [...jobsData, ...coursesData, ...booksData, ...parentingData];
+      const item = all.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalBody').innerHTML = `
+        <div style="margin-bottom:10px;"><span class="card-badge">${item.cat}</span> <span style="font-size:12px; color:var(--text-muted); margin-right:8px;">${item.meta}</span></div>
+        ${item.company ? `<p style="font-weight:700; color:var(--accent); margin-bottom:8px;">الجهة: ${item.company}</p>` : ''}
+        <p>${item.desc}</p>
+      `;
+
+      let footerHtml = `
+        <button class="btn-outline" onclick="speakText('${item.title}. ${item.desc}')">🔊 استماع صوتي</button>
+        <button class="btn-outline" onclick="shareWhatsApp('${item.title}', '${item.desc}')">📲 مشاركة واتساب</button>
+      `;
+
+      if (item.id.startsWith('c')) {
+        footerHtml += `<button class="btn-primary" onclick="advanceCourse('${item.id}')">✅ إتمام درس (+25%)</button>`;
+      } else if (item.id.startsWith('j')) {
+        footerHtml += `<button class="btn-primary" onclick="alert('تم تسجيل اهتمامك بالوظيفة! تواصل مباشرة مع الجهة المعلنة من التفاصيل أعلاه.')">تقديم سريع</button>`;
+      }
+
+      document.getElementById('modalFooter').innerHTML = footerHtml;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function advanceCourse(id) {
+      let cur = courseProgress[id] || 0;
+      cur = Math.min(100, cur + 25);
+      courseProgress[id] = cur;
+      localStorage.setItem('masar_progress', JSON.stringify(courseProgress));
+      renderContent();
+      alert(cur === 100 ? '🎉 مبروك! أتممت هذا المسار التدريبي بنجاح.' : `رائع! وصلت نسبة إنجازك إلى ${cur}%`);
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'ar-SA';
+        window.speechSynthesis.speak(msg);
+      } else {
+        alert('متصفحك الحالي لا يدعم القراءة الصوتية.');
+      }
+    }
+
+    function shareWhatsApp(title, desc) {
+      const msg = `*من تطبيق مسار 🚀*\n*${title}*\n${desc}\n\nتصفح المزيد عبر الرابط:\nhttps://bb4158321-wq.github.io/masar/`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function toggleSave(id) {
+      const all = [...jobsData, ...coursesData, ...booksData, ...parentingData];
+      const item = all.find(x => x.id === id);
+      const exists = savedItems.findIndex(s => s.id === id);
+      if (exists > -1) {
+        savedItems.splice(exists, 1);
+      } else if (item) {
+        savedItems.push(item);
+      }
+      localStorage.setItem('masar_saved', JSON.stringify(savedItems));
+      renderContent();
+    }
+
+    function openSavedModal() {
+      const list = document.getElementById('savedList');
+      if (savedItems.length === 0) {
+        list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:20px;">لم تقم بحفظ أي عناصر بعد. اضغط على علامة النجمة ☆ لحفظ ما يهمك.</p>';
+      } else {
+        list.innerHTML = savedItems.map(item => `
+          <div style="padding:12px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">${item.title}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${item.cat}</div>
             </div>
-        </div>
-    </div>
+            <button class="btn-outline" onclick="toggleSave('${item.id}'); openSavedModal();">حذف</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('savedModal').classList.add('open');
+    }
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-royal-950 border border-gold-400 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm w-[90%]">
-        <div class="w-8 h-8 rounded-full gold-gradient text-royal-950 flex items-center justify-center shrink-0">
-            <i id="toast-icon" class="fa-solid fa-check"></i>
-        </div>
-        <p id="toast-msg" class="text-xs font-bold leading-snug"></p>
-    </div>
+    function openAddJobModal() {
+      document.getElementById('addJobModal').classList.add('open');
+    }
 
-    <script>
-        // --- APPLICATION STATE ---
-        const appState = {
-            activeTab: 'home',
-            courseFilter: 'الكل',
-            familySubTab: 'parenting', // 'parenting' | 'kids'
-            parentingAge: '0-3',
-            kidsStars: 12,
-            userPoints: 350,
-            completedCourses: ['أساسيات النجاح وبناء العقلية'],
-            enrolledCourses: ['أساسيات النجاح وبناء العقلية', 'التسويق الرقمي وصناعة المحتوى'],
-            appliedJobs: [],
-            audioPlaying: false,
-            audioSeconds: 84,
-            audioInterval: null
-        };
+    function saveNewJob() {
+      const title = document.getElementById('jobTitleInput').value.trim();
+      const company = document.getElementById('jobCompanyInput').value.trim();
+      const cat = document.getElementById('jobCatInput').value;
+      const meta = document.getElementById('jobLocationInput').value.trim() || 'مصر';
+      const desc = document.getElementById('jobDescInput').value.trim();
 
-        // --- DATA REPOSITORY ---
-        const coursesData = [
-            {
-                id: 'c1',
-                title: 'أساسيات النجاح وبناء العقلية',
-                category: 'ريادة الأعمال',
-                instructor: 'A-Mamdouh Mohamed',
-                duration: '6 ساعات • 12 درس',
-                level: 'مبتدئ',
-                skillTag: 'التخطيط الاستراتيجي',
-                progress: 100,
-                completed: true,
-                lessons: ['تحديد نقطة الصفر', 'التغلب على الخوف من الفشل', 'إدارة الوقت والأولويات', 'بناء خطة عمل قابلة للتنفيذ']
-            },
-            {
-                id: 'c2',
-                title: 'التسويق الرقمي وصناعة المحتوى',
-                category: 'التسويق',
-                instructor: 'أ. سارة محمود',
-                duration: '14 ساعة • 24 درس',
-                level: 'شامل',
-                skillTag: 'التسويق الرقمي',
-                progress: 65,
-                completed: false,
-                lessons: ['فهم سلوك الجمهور', 'إعلانات فيسبوك وإنستغرام', 'كتابة المحتوى البيعي (Copywriting)', 'تحليل النتائج وزيادة المبيعات']
-            },
-            {
-                id: 'c3',
-                title: 'تطوير تطبيقات الويب والموبايل الحديثة',
-                category: 'البرمجة',
-                instructor: 'م. طارق عبد الرحمن',
-                duration: '28 ساعة • 40 درس',
-                level: 'متوسط',
-                skillTag: 'البرمجة وتطوير التطبيقات',
-                progress: 0,
-                completed: false,
-                lessons: ['أساسيات HTML & CSS', 'البرمجة التفاعلية بـ JavaScript', 'بناء واجهات المستخدم الحديثة', 'نشر التطبيق على المتاجر']
-            },
-            {
-                id: 'c4',
-                title: 'التصميم الجرافيكي والهوية البصرية',
-                category: 'التصميم',
-                instructor: 'أ. نورهان عادل',
-                duration: '16 ساعة • 20 درس',
-                level: 'مبتدئ',
-                skillTag: 'التصميم الجرافيكي',
-                progress: 0,
-                completed: false,
-                lessons: ['نظرية الألوان والخطوط', 'تصميم الشعارات الاحترافية', 'تصميم أغلفة الكتب والمنشورات', 'بناء معرض أعمال (Portfolio)']
-            },
-            {
-                id: 'c5',
-                title: 'اللغة الإنجليزية لسوق العمل والمقابلات',
-                category: 'اللغات',
-                instructor: 'د. كريم الشافعي',
-                duration: '18 ساعة • 30 درس',
-                level: 'جميع المستويات',
-                skillTag: 'اللغة الإنجليزية المهنية',
-                progress: 0,
-                completed: false,
-                lessons: ['كتابة السيرة الذاتية بالإنجليزية', 'اجتياز مقابلة العمل بثقة', 'المراسلات التجارية الاحترافية', 'مهارات التفاوض والعرض']
-            },
-            {
-                id: 'c6',
-                title: 'مهارات التجارة الإلكترونية وإدارة المتاجر',
-                category: 'ريادة الأعمال',
-                instructor: 'A-Mamdouh Mohamed',
-                duration: '10 ساعات • 15 درس',
-                level: 'عملي',
-                skillTag: 'التجارة الإلكترونية',
-                progress: 0,
-                completed: false,
-                lessons: ['اختيار المنتج الرابح', 'بناء المتجر الإلكتروني', 'إدارة الشحن وخدمة العملاء', 'مضاعفة الأرباح في 2027']
-            }
-        ];
+      if (!title || !desc) {
+        alert('من فضلك اكتب المسمى الوظيفي وتفاصيل الوظيفة على الأقل.');
+        return;
+      }
 
-        const parentingGuides = {
-            '0-3': {
-                title: 'مرحلة التأسيس والأمان العاطفي (0 - 3 سنوات)',
-                tips: [
-                    { q: 'كيف أبني ثقة طفلي بنفسه منذ الصغر؟', a: 'الاستجابة الدافئة لبكاء الطفل واحتضانه والتحدث معه باستمرار تبني لديه شعوراً بالأمان النفسي، وهو حجر الأساس للثقة بالنفس مستقبلاً.' },
-                    { q: 'التعامل مع نوبات الغضب والبكاء', a: 'الطفل في هذا العمر لا يملك مفردات للتعبير؛ حافظ على هدوئك، انزل لمستوى نظره، وسمِّ له مشاعره ("أعلم أنك غاضب لأن اللعبة انتهت").' }
-                ]
-            },
-            '4-8': {
-                title: 'مرحلة الفضول وبناء العادات (4 - 8 سنوات)',
-                tips: [
-                    { q: 'كيف أزرع حب القراءة والتعلم بدون إجبار؟', a: 'خصص 15 دقيقة قبل النوم لقراءة قصة مصورة معاً بصوت معبّر، واترك له حرية اختيار القصة من مكتبة الطفل.' },
-                    { q: 'بدائل العقاب الفعالة لتعديل السلوك', a: 'استخدم قاعدة "النتائج المنطقية" والتشجيع الإيجابي الفوري عند قيامه بسلوك جيد بدلاً من الصراخ أو المقارنة بالآخرين.' }
-                ]
-            },
-            '9-14': {
-                title: 'مرحلة بناء الشخصية والاستقلالية (9 - 14 سنة)',
-                tips: [
-                    { q: 'حماية الأبناء من إدمان الشاشات والألعاب', a: 'ضع اتفاقاً عائلياً واضحاً لساعات استخدام الشاشات، ووفّر بدائل رياضية أو مهارية (مثل تعلم البرمجة أو الرسم) تشبع فضولهم.' },
-                    { q: 'تعليم المسؤولية المالية وإدارة المصروف', a: 'قسّم مصروفه إلى 3 أجزاء: جزء للإنفاق، جزء للادخار لهدف يحبه، وجزء للمساعدة والعطاء.' }
-                ]
-            },
-            'teens': {
-                title: 'مرحلة المراهقة وصناعة المستقبل (15+ سنة)',
-                tips: [
-                    { q: 'كيف أكون صديقاً لابني المراهق دون فقدان الهيبة؟', a: 'استمع أكثر مما تنصح (80% استماع و20% توجيه). احترم خصوصيته وناقشه كشخص ناضج له رأي يُحترم.' },
-                    { q: 'مساعدته في اكتشاف شغفه وتخصصه المهني', a: 'شجعه على تجربة كورسات قصيرة في مجالات متنوعة وتنفيذ مشاريع صغيرة لاكتشاف نقاط قوته الحقيقية قبل الجامعة.' }
-                ]
-            }
-        };
+      const newJob = {
+        id: 'j' + Date.now(),
+        cat,
+        title,
+        company: company || 'معلن عبر مسار',
+        meta,
+        desc
+      };
 
-        const kidsActivities = [
-            { id: 'k1', title: 'رحلة الحروف العربية', icon: 'أ ب ت', color: 'from-amber-400 to-orange-500', desc: 'تعلم نطق وكتابة الحروف بالأمثلة المصورة', question: 'ما هو الحرف الذي تبدأ به كلمة "أمل"؟', options: ['حرف الألف (أ)', 'حرف الباء (ب)', 'حرف الميم (م)'], correct: 0 },
-            { id: 'k2', title: 'مغامرة الأرقام والذكاء', icon: '1 2 3', color: 'from-emerald-400 to-teal-600', desc: 'ألعاب حسابية ممتعة لتنمية التفكير المنطقي', question: 'إذا كان لديك 3 تفاحات وأعطاك والدك 2، فكم يصبح معك؟', options: ['4 تفاحات', '5 تفاحات', '6 تفاحات'], correct: 1 },
-            { id: 'k3', title: 'قصة الأسد الصغير الشجاع', icon: '🦁', color: 'from-sky-400 to-indigo-600', desc: 'قصة مصورة تعلم الصدق والتعاون ومساعدة الأصدقاء', question: 'ما هي القيمة الأهم التي تعلمناها من القصة؟', options: ['الاستسلام السريع', 'التعاون والصدق', 'اللعب طوال اليوم'], correct: 1 }
-        ];
+      jobsData.unshift(newJob);
+      localStorage.setItem('masar_jobs', JSON.stringify(jobsData));
+      closeModal('addJobModal');
+      renderChips();
+      renderContent();
+    }
 
-        const libraryBooks = [
-            {
-                id: 'b1',
-                featured: true,
-                title: 'قصة نجاح: رحلة الكفاح والأمل',
-                subtitle: 'الإصدار المحدث 2027',
-                author: 'A-Mamdouh Mohamed',
-                pages: '240 صفحة',
-                audioDuration: '3 ساعات و 15 دقيقة',
-                category: 'تطوير الذات وريادة الأعمال',
-                summary: 'رحلة ملهمة من نقطة الصفر إلى قمة النجاح؛ يكشف فيها الكاتب A-Mamdouh Mohamed أسرار التغلب على الأزمات، تحويل التحديات إلى فرص، وبناء عقلية لا تعرف المستحيل.',
-                chapterText: `الفصل الأول: نقطة الصفر وقرار الانطلاق\n\n"لم يكن الطريق إلى القمة مفروشاً بالورود يوماً، بل كان مليئاً بالعثرات التي صقلت شخصيتي وعلمتني أن الفشل الحقيقي هو التوقف عن المحاولة."\n\nفي بداية كل رحلة عظيمة، تقف وحيداً أمام حلمك الكبير وإمكانياتك البسيطة. يتساءل الجميع: من أين أبدأ؟ والإجابة دائماً تكمن في الخطوة الأولى مهما كانت صغيرة.\n\nالقاعدة الذهبية الأولى: لا تنتظر الظروف المثالية لتبدأ، بل ابدأ لتصنع ظروفك المثالية. كل درجة تصعدها في سلم الكفاح تقربك من الأفق المشرق الذي تستحقه.`
-            },
-            {
-                id: 'b2',
-                featured: false,
-                title: 'فن التربية الواعية في العصر الرقمي',
-                subtitle: 'دليل الآباء والأمهات',
-                author: 'د. هدى المنشاوي',
-                pages: '195 صفحة',
-                audioDuration: '2 ساعة و 40 دقيقة',
-                category: 'التربية والأسرة',
-                summary: 'خطوات عملية لتربية طفل واثق، متوازن نفسياً، وقادر على التعامل مع التكنولوجيا بذكاء وأمان.',
-                chapterText: `مقدمة الكتاب:\n\nالتربية ليست مجرد أوامر ونواهي، بل هي بناء علاقة إنسانية دافئة تجعل الطفل يلجأ إليك عند الخطأ قبل الصواب. عندما يشعر الطفل أنه مقبول ومحبوب لذاته، يصبح أكثر استعداداً للتعلم والانضباط.`
-            },
-            {
-                id: 'b3',
-                featured: false,
-                title: 'مهارات المستقبل وسوق العمل 2027',
-                subtitle: 'كيف تبني مسارك المهني؟',
-                author: 'م. أحمد السعيد',
-                pages: '180 صفحة',
-                audioDuration: '2 ساعة و 10 دقائق',
-                category: 'المال والأعمال',
-                summary: 'خريطة شاملة لأكثر المهارات طلباً في الشركات العالمية والعمل الحر، وكيف تحول شغفك إلى مصدر دخل مستدام.',
-                chapterText: `الفصل الثاني: القيمة مقابل المال\n\nالسوق لا يكافئ من يملك شهادات ورقية فقط، بل يكافئ من يستطيع حل مشكلة حقيقية بكفاءة وسرعة. ركز على إتقان مهارة واحدة مطلوبة وطبّقها في مشاريع عملية.`
-            }
-        ];
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
 
-        const jobsData = [
-            {
-                id: 'j1',
-                title: 'أخصائي تسويق رقمي وصناعة محتوى',
-                company: 'شركة آفاق للتجارة الإلكترونية',
-                location: 'القاهرة / عمل هجين (Hybrid)',
-                salary: '9,000 - 13,000 ج.م',
-                type: 'دوام كامل',
-                requiredSkill: 'التسويق الرقمي',
-                baseMatch: 65
-            },
-            {
-                id: 'j2',
-                title: 'مطور واجهات تطبيقات ومواقع (Frontend)',
-                company: 'تك سوليوشنز مصر (TechSolutions)',
-                location: 'عمل عن بُعد (Remote)',
-                salary: '14,000 - 20,000 ج.م',
-                type: 'دوام كامل',
-                requiredSkill: 'البرمجة وتطوير التطبيقات',
-                baseMatch: 45
-            },
-            {
-                id: 'j3',
-                title: 'مصمم جرافيك وهويات بصرية (مشروع حر)',
-                company: 'دار الإبداع للنشر والتوزيع',
-                location: 'عمل حر (Freelance)',
-                salary: '4,500 ج.م / للمشروع',
-                type: 'عمل حر',
-                requiredSkill: 'التصميم الجرافيكي',
-                baseMatch: 50
-            },
-            {
-                id: 'j4',
-                title: 'منسق مشاريع وتطوير أعمال',
-                company: 'مجموعة الرواد للاستثمار',
-                location: 'الإسكندرية / القاهرة',
-                salary: '10,000 - 15,000 ج.م',
-                type: 'دوام كامل',
-                requiredSkill: 'التخطيط الاستراتيجي',
-                baseMatch: 85
-            }
-        ];
-
-        // --- HELPER FUNCTIONS ---
-        function showToast(message, icon = 'fa-check') {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = message;
-            document.getElementById('toast-icon').className = `fa-solid ${icon}`;
-            toast.classList.remove('hidden');
-            clearTimeout(window.toastTimeout);
-            window.toastTimeout = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3500);
-        }
-
-        function calculateCVScore() {
-            const base = 40;
-            const bonus = appState.completedCourses.length * 15;
-            return Math.min(100, base + bonus);
-        }
-
-        function updateHeaderStats() {
-            const score = calculateCVScore();
-            document.getElementById('header-cv-score').textContent = score;
-        }
-
-        function openModal(title, htmlContent) {
-            document.getElementById('modal-title').textContent = title;
-            document.getElementById('modal-body').innerHTML = htmlContent;
-            document.getElementById('modal-overlay').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('modal-overlay').classList.add('hidden');
-        }
-
-        // --- TAB NAVIGATION ---
-        function switchTab(tabName) {
-            appState.activeTab = tabName;
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.classList.remove('text-slate-400', 'hover:text-white');
-                    btn.classList.add('text-gold-400', 'bg-gold-500/10');
-                } else {
-                    btn.classList.add('text-slate-400', 'hover:text-white');
-                    btn.classList.remove('text-gold-400', 'bg-gold-500/10');
-                }
-            });
-            renderApp();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // --- RENDER FUNCTIONS ---
-        function renderApp() {
-            updateHeaderStats();
-            const main = document.getElementById('main-content');
-            switch (appState.activeTab) {
-                case 'home':
-                    main.innerHTML = renderHome();
-                    break;
-                case 'courses':
-                    main.innerHTML = renderCourses();
-                    break;
-                case 'family':
-                    main.innerHTML = renderFamily();
-                    break;
-                case 'library':
-                    main.innerHTML = renderLibrary();
-                    break;
-                case 'jobs':
-                    main.innerHTML = renderJobs();
-                    break;
-            }
-        }
-
-        // 1. HOME VIEW
-        function renderHome() {
-            const cvScore = calculateCVScore();
-            return `
-                <!-- Welcome & User Journey Card -->
-                <section class="royal-card rounded-2xl p-4 sm:p-5 relative overflow-hidden">
-                    <div class="absolute -left-10 -top-10 w-36 h-36 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
-                    <div class="flex items-center justify-between gap-3">
-                        <div>
-                            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/30 mb-2">
-                                ✨ رحلتك نحو القمة تبدأ بخطوة
-                            </span>
-                            <h2 class="text-lg sm:text-xl font-extrabold text-white">أهلاً بك في منصة قصة نجاح</h2>
-                            <p class="text-xs text-slate-300 mt-1">تعلّم مهارة جديدة، ربِّ أبناءك بوعي، واحصل على فرص عمل حقيقية.</p>
-                        </div>
-                        <div class="text-center bg-royal-950/80 border border-gold-500/30 rounded-2xl px-3 py-2 shrink-0">
-                            <div class="text-xs text-slate-400">نقاطك</div>
-                            <div class="text-base font-black text-gold-400"><i class="fa-solid fa-star text-xs ml-1"></i>${appState.userPoints}</div>
-                        </div>
-                    </div>
-
-                    <!-- Progress Bar -->
-                    <div class="mt-4 pt-3 border-t border-white/10">
-                        <div class="flex justify-between text-xs mb-1.5">
-                            <span class="text-slate-300 font-semibold">جاهزية ملفك لسوق العمل</span>
-                            <span class="text-gold-400 font-extrabold">${cvScore}%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-royal-950 rounded-full overflow-hidden p-0.5 border border-gold-500/20">
-                            <div class="h-full gold-gradient rounded-full transition-all duration-500" style="width: ${cvScore}%"></div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Featured Book Banner: قصة نجاح -->
-                <section class="rounded-2xl p-5 bg-gradient-to-br from-royal-800 via-[#1f1b4d] to-royal-950 border border-gold-400/50 shadow-xl glow-gold relative overflow-hidden">
-                    <div class="flex flex-col sm:flex-row items-center gap-5">
-                        <!-- Stylized Book Cover Representation -->
-                        <div class="w-32 h-44 rounded-xl bg-gradient-to-b from-royal-900 via-indigo-950 to-royal-950 border-2 border-gold-400 shadow-2xl flex flex-col items-center justify-between p-3 text-center shrink-0 relative">
-                            <span class="text-[9px] font-bold bg-gold-400 text-royal-950 px-2 py-0.5 rounded-full">إصدار 2027</span>
-                            <div>
-                                <div class="font-amiri text-xl font-bold gold-text leading-tight">قِصَّةُ نَجَاح</div>
-                                <div class="text-[9px] text-slate-300 mt-0.5">رحلة الكفاح والأمل</div>
-                            </div>
-                            <div class="w-8 h-8 rounded-full bg-gold-400/20 flex items-center justify-center text-gold-300">
-                                <i class="fa-solid fa-mountain-sun text-sm"></i>
-                            </div>
-                            <div class="text-[8px] font-bold text-gold-300 tracking-wider">A-Mamdouh Mohamed</div>
-                        </div>
-
-                        <div class="text-center sm:text-right flex-1 space-y-2.5">
-                            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold-300 bg-gold-500/15 px-3 py-1 rounded-full">
-                                <i class="fa-solid fa-award"></i> الكتاب الرئيسي للمنصة • الطبعة المحدثة 2027
-                            </div>
-                            <h3 class="text-lg font-extrabold text-white">قصة نجاح: رحلة الكفاح والأمل</h3>
-                            <p class="text-xs text-slate-300 leading-relaxed">
-                                دليلك العملي والملهم لتجاوز العقبات وبناء مسار مهني وحياتي ناجح بقلم <strong class="text-gold-300">A-Mamdouh Mohamed</strong>.
-                            </p>
-                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
-                                <button onclick="readBookModal('b1')" class="gold-gradient text-royal-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg hover:opacity-95 transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-book-open"></i> اقرأ الفصل الأول
-                                </button>
-                                <button onclick="playBookAudio('قصة نجاح: الفصل الأول - نقطة الصفر')" class="bg-royal-950/90 hover:bg-royal-800 text-gold-300 border border-gold-500/40 font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-headphones"></i> استمع للكتاب
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 4 Core Pillars Quick Access Grid -->
-                <section>
-                    <h3 class="text-sm font-extrabold text-gold-300 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-compass"></i> استكشف أقسام المنصة الشاملة
-                    </h3>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button onclick="switchTab('courses')" class="royal-card p-4 rounded-2xl text-right transition hover:-translate-y-0.5 group">
-                            <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                <i class="fa-solid fa-laptop-code text-lg"></i>
-                            </div>
-                            <h4 class="font-extrabold text-sm text-white">كورسات جميع المجالات</h4>
-                            <p class="text-[11px] text-slate-400 mt-1">برمجة، تسويق، تصميم، لغات، وريادة أعمال بشهادات معتمدة.</p>
-                        </button>
-
-                        <button onclick="switchTab('family')" class="royal-card p-4 rounded-2xl text-right transition hover:-translate-y-0.5 group">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                <i class="fa-solid fa-hands-holding-child text-lg"></i>
-                            </div>
-                            <h4 class="font-extrabold text-sm text-white">التربية وتعليم الأطفال</h4>
-                            <p class="text-[11px] text-slate-400 mt-1">إزاي تربي ابنك صح + عالم تفاعلي آمن لتعليم الصغار.</p>
-                        </button>
-
-                        <button onclick="switchTab('library')" class="royal-card p-4 rounded-2xl text-right transition hover:-translate-y-0.5 group">
-                            <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                <i class="fa-solid fa-book-bookmark text-lg"></i>
-                            </div>
-                            <h4 class="font-extrabold text-sm text-white">المكتبة المقروءة والمسموعة</h4>
-                            <p class="text-[11px] text-slate-400 mt-1">أهم كتب التعليم وتطوير الذات والتربية في مكان واحد.</p>
-                        </button>
-
-                        <button onclick="switchTab('jobs')" class="royal-card p-4 rounded-2xl text-right transition hover:-translate-y-0.5 group">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                <i class="fa-solid fa-briefcase text-lg"></i>
-                            </div>
-                            <h4 class="font-extrabold text-sm text-white">فرص عمل حقيقية</h4>
-                            <p class="text-[11px] text-slate-400 mt-1">وظائف ومشاريع عمل حر مرتبطة مباشرة بالكورسات التي تتقنها.</p>
-                        </button>
-                    </div>
-                </section>
-            `;
-        }
-
-        // 2. COURSES VIEW
-        function renderCourses() {
-            const categories = ['الكل', 'ريادة الأعمال', 'التسويق', 'البرمجة', 'التصميم', 'اللغات'];
-            const filtered = appState.courseFilter === 'الكل'
-                ? coursesData
-                : coursesData.filter(c => c.category === appState.courseFilter);
-
-            return `
-                <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-lg font-extrabold text-white">أكاديمية الكورسات المهنية</h2>
-                            <p class="text-xs text-slate-400">أكمل أي كورس ليُضاف فوراً إلى سيرتك الذكية ويفتح لك وظائف جديدة</p>
-                        </div>
-                    </div>
-
-                    <!-- Category Filter Pills -->
-                    <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
-                        ${categories.map(cat => `
-                            <button onclick="setCourseFilter('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${appState.courseFilter === cat ? 'gold-gradient text-royal-950 shadow' : 'bg-royal-800 text-slate-300 hover:bg-royal-700'}">
-                                ${cat}
-                            </button>
-                        `).join('')}
-                    </div>
-
-                    <!-- Course Cards List -->
-                    <div class="space-y-3">
-                        ${filtered.map(course => {
-                            const isCompleted = appState.completedCourses.includes(course.title);
-                            const isEnrolled = appState.enrolledCourses.includes(course.title);
-                            return `
-                                <div class="royal-card rounded-2xl p-4 space-y-3">
-                                    <div class="flex items-start justify-between gap-3">
-                                        <div>
-                                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-gold-500/15 text-gold-300 border border-gold-500/30">
-                                                ${course.category}
-                                            </span>
-                                            <h3 class="text-base font-extrabold text-white mt-1.5">${course.title}</h3>
-                                            <p class="text-xs text-slate-400 mt-0.5">
-                                                <i class="fa-solid fa-chalkboard-user text-gold-400 ml-1"></i> ${course.instructor} • ${course.duration}
-                                            </p>
-                                        </div>
-                                        ${isCompleted ? `
-                                            <span class="shrink-0 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold px-2.5 py-1 rounded-xl flex items-center gap-1">
-                                                <i class="fa-solid fa-circle-check"></i> مكتمل
-                                            </span>
-                                        ` : ''}
-                                    </div>
-
-                                    <!-- Skill Linked Tag -->
-                                    <div class="bg-royal-950/70 rounded-xl px-3 py-2 flex items-center justify-between text-xs border border-white/5">
-                                        <span class="text-slate-400">المهارة المكتسبة لسوق العمل:</span>
-                                        <span class="text-gold-300 font-bold"><i class="fa-solid fa-bolt ml-1"></i>${course.skillTag}</span>
-                                    </div>
-
-                                    <!-- Action Buttons -->
-                                    <div class="flex items-center gap-2 pt-1">
-                                        <button onclick="openCourseDetails('${course.id}')" class="flex-1 bg-royal-800 hover:bg-royal-700 text-white font-bold text-xs py-2.5 rounded-xl border border-white/10 transition">
-                                            <i class="fa-solid fa-play ml-1 text-gold-400"></i> محتوى الدروس
-                                        </button>
-                                        ${!isCompleted ? `
-                                            <button onclick="completeCourse('${course.id}')" class="flex-1 gold-gradient text-royal-950 font-extrabold text-xs py-2.5 rounded-xl shadow hover:opacity-95 transition">
-                                                <i class="fa-solid fa-award ml-1"></i> إتمام الكورس والحصول على الشهادة
-                                            </button>
-                                        ` : `
-                                            <button onclick="openSmartCVModal()" class="flex-1 bg-emerald-600/30 text-emerald-200 border border-emerald-500/40 font-bold text-xs py-2.5 rounded-xl transition">
-                                                <i class="fa-solid fa-id-card ml-1"></i> مضاف لسيرتك الذكية
-                                            </button>
-                                        `}
-                                    </div>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        function setCourseFilter(cat) {
-            appState.courseFilter = cat;
-            renderApp();
-        }
-
-        function openCourseDetails(courseId) {
-            const c = coursesData.find(x => x.id === courseId);
-            if (!c) return;
-            const html = `
-                <div class="space-y-3">
-                    <div class="bg-royal-950 p-3 rounded-xl border border-gold-500/20">
-                        <p class="text-xs text-slate-300">المدرب: <strong class="text-gold-300">${c.instructor}</strong></p>
-                        <p class="text-xs text-slate-300 mt-1">المدة الإجمالية: <strong>${c.duration}</strong></p>
-                    </div>
-                    <h4 class="font-bold text-white text-sm">محاور ومنهج الكورس العملي:</h4>
-                    <ul class="space-y-2">
-                        ${c.lessons.map((lesson, idx) => `
-                            <li class="flex items-center justify-between bg-royal-800/70 p-3 rounded-xl border border-white/5">
-                                <span class="text-xs font-semibold text-slate-200"><span class="text-gold-400 font-bold ml-2">${idx + 1}.</span>${lesson}</span>
-                                <span class="text-[10px] bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded-full">فيديو + تطبيق</span>
-                            </li>
-                        `).join('')}
-                    </ul>
-                    <button onclick="closeModal(); completeCourse('${c.id}')" class="w-full gold-gradient text-royal-950 font-extrabold text-xs py-3 rounded-xl mt-2">
-                        إتمام الدروس وتحديث السيرة الذكية الآن
-                    </button>
-                </div>
-            `;
-            openModal(c.title, html);
-        }
-
-        function completeCourse(courseId) {
-            const c = coursesData.find(x => x.id === courseId);
-            if (!c) return;
-            if (!appState.completedCourses.includes(c.title)) {
-                appState.completedCourses.push(c.title);
-                appState.userPoints += 150;
-                showToast(`مبروك! أتممت "${c.title}" وتم تحديث سيرتك الذكية ورفع نسبة تطابق الوظائف!`, 'fa-trophy');
-                renderApp();
-            }
-        }
-
-        // 3. FAMILY & KIDS VIEW
-        function renderFamily() {
-            const isParenting = appState.familySubTab === 'parenting';
-            return `
-                <div class="space-y-4">
-                    <div>
-                        <h2 class="text-lg font-extrabold text-white">عالم الأسرة والطفل</h2>
-                        <p class="text-xs text-slate-400">منهج تربوي متكامل للآباء + بيئة تعليمية ممتعة وآمنة للأطفال</p>
-                    </div>
-
-                    <!-- Sub-tabs Switcher -->
-                    <div class="grid grid-cols-2 gap-2 bg-royal-950 p-1.5 rounded-2xl border border-gold-500/20">
-                        <button onclick="switchFamilySubTab('parenting')" class="py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${isParenting ? 'gold-gradient text-royal-950 shadow' : 'text-slate-400 hover:text-white'}">
-                            <i class="fa-solid fa-heart-pulse"></i> إزاي تربي ابنك صح
-                        </button>
-                        <button onclick="switchFamilySubTab('kids')" class="py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${!isParenting ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-royal-950 shadow' : 'text-slate-400 hover:text-white'}">
-                            <i class="fa-solid fa-rocket"></i> عالم الأطفال التفاعلي
-                        </button>
-                    </div>
-
-                    ${isParenting ? renderParentingSection() : renderKidsSection()}
-                </div>
-            `;
-        }
-
-        function switchFamilySubTab(sub) {
-            appState.familySubTab = sub;
-            renderApp();
-        }
-
-        function renderParentingSection() {
-            const ages = [
-                { key: '0-3', label: '0 - 3 سنوات' },
-                { key: '4-8', label: '4 - 8 سنوات' },
-                { key: '9-14', label: '9 - 14 سنة' },
-                { key: 'teens', label: 'المراهقة 15+' }
-            ];
-            const currentGuide = parentingGuides[appState.parentingAge];
-
-            return `
-                <div class="space-y-4">
-                    <!-- Age Stage Selector -->
-                    <div class="flex gap-2 overflow-x-auto hide-scrollbar">
-                        ${ages.map(a => `
-                            <button onclick="setParentingAge('${a.key}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition ${appState.parentingAge === a.key ? 'bg-gold-500/20 border-gold-400 text-gold-300' : 'bg-royal-800/60 border-white/10 text-slate-400'}">
-                                ${a.label}
-                            </button>
-                        `).join('')}
-                    </div>
-
-                    <div class="royal-card rounded-2xl p-4 space-y-3">
-                        <h3 class="text-sm font-extrabold text-gold-300 flex items-center gap-2">
-                            <i class="fa-solid fa-seedling"></i> ${currentGuide.title}
-                        </h3>
-                        <div class="space-y-3">
-                            ${currentGuide.tips.map(item => `
-                                <div class="bg-royal-950/80 border border-white/10 rounded-xl p-3.5 space-y-1.5">
-                                    <h4 class="text-xs font-extrabold text-white flex items-start gap-2">
-                                        <span class="text-gold-400">س:</span> ${item.q}
-                                    </h4>
-                                    <p class="text-xs text-slate-300 leading-relaxed pr-4 border-r-2 border-gold-500/50">
-                                        ${item.a}
-                                    </p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function setParentingAge(age) {
-            appState.parentingAge = age;
-            renderApp();
-        }
-
-        function renderKidsSection() {
-            return `
-                <div class="space-y-4">
-                    <!-- Kids Reward Header -->
-                    <div class="rounded-2xl p-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white flex items-center justify-between shadow-lg">
-                        <div>
-                            <span class="text-[10px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full">بيئة آمنة 100% للأطفال</span>
-                            <h3 class="text-base font-extrabold mt-1">مرحباً يا بطل! مستعد نتعلم ونلعب؟</h3>
-                            <p class="text-xs text-white/90">أجب عن الأسئلة التفاعلية واجمع النجوم الذهبية!</p>
-                        </div>
-                        <div class="bg-black/30 rounded-2xl px-3.5 py-2 text-center shrink-0 border border-white/20">
-                            <div class="text-[10px]">نجوم البطل</div>
-                            <div class="text-lg font-black text-amber-300">⭐ ${appState.kidsStars}</div>
-                        </div>
-                    </div>
-
-                    <!-- Interactive Kids Learning Cards -->
-                    <div class="space-y-3">
-                        ${kidsActivities.map(act => `
-                            <div class="royal-card rounded-2xl p-4 flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${act.color} flex items-center justify-center text-white font-black text-lg shadow-md shrink-0">
-                                        ${act.icon}
-                                    </div>
-                                    <div>
-                                        <h4 class="text-sm font-extrabold text-white">${act.title}</h4>
-                                        <p class="text-xs text-slate-300 mt-0.5">${act.desc}</p>
-                                    </div>
-                                </div>
-                                <button onclick="openKidsQuiz('${act.id}')" class="bg-amber-400 hover:bg-amber-300 text-royal-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shrink-0 shadow transition">
-                                    ابدأ اللعب
-                                </button>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        function openKidsQuiz(actId) {
-            const act = kidsActivities.find(x => x.id === actId);
-            if (!act) return;
-            const html = `
-                <div class="text-center space-y-4">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br ${act.color} flex items-center justify-center text-white text-2xl font-black shadow-lg">
-                        ${act.icon}
-                    </div>
-                    <h4 class="text-base font-extrabold text-white">${act.question}</h4>
-                    <div class="space-y-2">
-                        ${act.options.map((opt, i) => `
-                            <button onclick="answerKidsQuiz(${i === act.correct})" class="w-full py-3 px-4 rounded-xl bg-royal-800 hover:bg-royal-700 border border-gold-500/30 text-sm font-bold text-white transition">
-                                ${opt}
-                            </button>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-            openModal(`تحدي الأبطال: ${act.title}`, html);
-        }
-
-        function answerKidsQuiz(isCorrect) {
-            if (isCorrect) {
-                appState.kidsStars += 3;
-                appState.userPoints += 30;
-                closeModal();
-                showToast('إجابة رائعة يا بطل! ربحت 3 نجوم ذهبية جديدة ⭐', 'fa-star');
-                renderApp();
-            } else {
-                showToast('حاول مرة أخرى يا بطل، أنت تستطيع!', 'fa-rotate-right');
-            }
-        }
-
-        // 4. LIBRARY VIEW
-        function renderLibrary() {
-            return `
-                <div class="space-y-4">
-                    <div>
-                        <h2 class="text-lg font-extrabold text-white">المكتبة المقروءة والمسموعة</h2>
-                        <p class="text-xs text-slate-400">اقرأ الكتب التفاعلية أو استمع إليها أثناء القيادة والعمل</p>
-                    </div>
-
-                    <div class="space-y-3">
-                        ${libraryBooks.map(book => `
-                            <div class="royal-card rounded-2xl p-4 space-y-3 ${book.featured ? 'border-gold-400/70' : ''}">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div>
-                                        ${book.featured ? `<span class="inline-block text-[10px] font-extrabold bg-gold-400 text-royal-950 px-2.5 py-0.5 rounded-full mb-1">⭐ الأكثر قراءة • إصدار 2027</span>` : ''}
-                                        <h3 class="text-base font-extrabold text-white">${book.title}</h3>
-                                        <p class="text-xs text-gold-300 font-semibold">${book.author} • <span class="text-slate-400">${book.category}</span></p>
-                                    </div>
-                                    <span class="text-[11px] bg-royal-950 px-2.5 py-1 rounded-lg text-slate-300 border border-white/10 shrink-0">
-                                        ${book.pages}
-                                    </span>
-                                </div>
-
-                                <p class="text-xs text-slate-300 leading-relaxed">${book.summary}</p>
-
-                                <div class="flex items-center gap-2 pt-1">
-                                    <button onclick="readBookModal('${book.id}')" class="flex-1 gold-gradient text-royal-950 font-extrabold text-xs py-2.5 rounded-xl shadow flex items-center justify-center gap-1.5">
-                                        <i class="fa-solid fa-book-open"></i> قراءة الكتاب
-                                    </button>
-                                    <button onclick="playBookAudio('${book.title}')" class="flex-1 bg-royal-800 hover:bg-royal-700 text-gold-300 border border-gold-500/30 font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5">
-                                        <i class="fa-solid fa-headphones"></i> استماع (${book.audioDuration})
-                                    </button>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        function readBookModal(bookId) {
-            const book = libraryBooks.find(b => b.id === bookId);
-            if (!book) return;
-            const html = `
-                <div class="space-y-4">
-                    <div class="flex items-center justify-between text-xs text-gold-300 bg-royal-950 p-3 rounded-xl border border-gold-500/20">
-                        <span>المؤلف: <strong>${book.author}</strong></span>
-                        <span>${book.subtitle}</span>
-                    </div>
-                    <div class="bg-[#fdfbf7] text-slate-900 p-5 rounded-xl font-serif text-base leading-loose whitespace-pre-line shadow-inner">
-                        ${book.chapterText}
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="playBookAudio('${book.title}'); closeModal();" class="flex-1 bg-royal-800 text-gold-300 border border-gold-400/40 font-bold text-xs py-2.5 rounded-xl">
-                            <i class="fa-solid fa-headphones ml-1"></i> التحويل للاستماع الصوتي
-                        </button>
-                        <button onclick="closeModal()" class="px-5 gold-gradient text-royal-950 font-extrabold text-xs py-2.5 rounded-xl">
-                            إغلاق
-                        </button>
-                    </div>
-                </div>
-            `;
-            openModal(book.title, html);
-        }
-
-        // Audio Player Simulation
-        function playBookAudio(title) {
-            document.getElementById('audio-title').textContent = title;
-            document.getElementById('audio-bar').classList.remove('hidden');
-            appState.audioPlaying = true;
-            document.getElementById('audio-play-btn').innerHTML = '<i class="fa-solid fa-pause text-xs"></i>';
-            clearInterval(appState.audioInterval);
-            appState.audioInterval = setInterval(() => {
-                if (appState.audioPlaying) {
-                    appState.audioSeconds++;
-                    const mins = String(Math.floor(appState.audioSeconds / 60)).padStart(2, '0');
-                    const secs = String(appState.audioSeconds % 60).padStart(2, '0');
-                    document.getElementById('audio-timer').textContent = `${mins}:${secs} / 12:40`;
-                }
-            }, 1000);
-            showToast('تم تشغيل النسخة الصوتية بنجاح', 'fa-headphones');
-        }
-
-        function toggleAudioPlay() {
-            appState.audioPlaying = !appState.audioPlaying;
-            document.getElementById('audio-play-btn').innerHTML = appState.audioPlaying
-                ? '<i class="fa-solid fa-pause text-xs"></i>'
-                : '<i class="fa-solid fa-play text-xs"></i>';
-        }
-
-        function closeAudioBar() {
-            appState.audioPlaying = false;
-            clearInterval(appState.audioInterval);
-            document.getElementById('audio-bar').classList.add('hidden');
-        }
-
-        // 5. REAL JOBS VIEW
-        function renderJobs() {
-            const badge = document.getElementById('jobs-badge');
-            if (badge) badge.classList.add('hidden');
-
-            // Check which skills user unlocked via completed courses
-            const unlockedSkills = coursesData
-                .filter(c => appState.completedCourses.includes(c.title))
-                .map(c => c.skillTag);
-
-            return `
-                <div class="space-y-4">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <h2 class="text-lg font-extrabold text-white">بوابة التوظيف والعمل الحر</h2>
-                            <p class="text-xs text-slate-400">وظائف حقيقية تتوافق تلقائياً مع الكورسات التي أتممتها</p>
-                        </div>
-                        <button onclick="openSmartCVModal()" class="bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 border border-gold-400/50 text-xs font-bold px-3 py-2 rounded-xl shrink-0">
-                            <i class="fa-solid fa-file-invoice ml-1"></i> سيرتي الذكية
-                        </button>
-                    </div>
-
-                    <div class="space-y-3">
-                        ${jobsData.map(job => {
-                            const hasSkill = unlockedSkills.includes(job.requiredSkill);
-                            const matchPercent = hasSkill ? Math.min(98, job.baseMatch + 25) : job.baseMatch;
-                            const isApplied = appState.appliedJobs.includes(job.id);
-
-                            return `
-                                <div class="royal-card rounded-2xl p-4 space-y-3">
-                                    <div class="flex items-start justify-between gap-2">
-                                        <div>
-                                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">
-                                                ${job.type}
-                                            </span>
-                                            <h3 class="text-base font-extrabold text-white mt-1.5">${job.title}</h3>
-                                            <p class="text-xs text-slate-300 mt-0.5">
-                                                <i class="fa-solid fa-building text-gold-400 ml-1"></i> ${job.company} • ${job.location}
-                                            </p>
-                                        </div>
-                                        <div class="text-center px-2.5 py-1.5 rounded-xl border shrink-0 ${matchPercent >= 80 ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300' : 'bg-gold-500/15 border-gold-400/40 text-gold-300'}">
-                                            <div class="text-[9px] font-bold">توافق المهارات</div>
-                                            <div class="text-sm font-black">${matchPercent}%</div>
-                                        </div>
-                                    </div>
-
-                                    <div class="flex flex-wrap items-center justify-between gap-2 bg-royal-950/80 px-3 py-2 rounded-xl text-xs border border-white/5">
-                                        <span class="text-emerald-300 font-bold"><i class="fa-solid fa-money-bill-wave ml-1"></i> ${job.salary}</span>
-                                        <span class="text-slate-400">المهارة المطلوبة: <strong class="text-gold-300">${job.requiredSkill}</strong></span>
-                                    </div>
-
-                                    ${isApplied ? `
-                                        <div class="w-full py-2.5 rounded-xl bg-emerald-600/30 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold text-center">
-                                            <i class="fa-solid fa-circle-check ml-1"></i> تم إرسال سيرتك الذكية للشركة بنجاح
-                                        </div>
-                                    ` : `
-                                        <button onclick="applyForJob('${job.id}')" class="w-full gold-gradient text-royal-950 font-extrabold text-xs py-2.5 rounded-xl shadow hover:opacity-95 transition flex items-center justify-center gap-1.5">
-                                            <i class="fa-solid fa-paper-plane"></i> تقديم فوري بسيرتك الذكية (بضغطة زر)
-                                        </button>
-                                    `}
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        function applyForJob(jobId) {
-            const job = jobsData.find(j => j.id === jobId);
-            if (!job) return;
-            if (!appState.appliedJobs.includes(jobId)) {
-                appState.appliedJobs.push(jobId);
-                appState.userPoints += 50;
-                showToast(`تم إرسال ملفك المهني المعتمد إلى "${job.company}" بنجاح!`, 'fa-paper-plane');
-                renderApp();
-            }
-        }
-
-        // SMART CV MODAL
-        function openSmartCVModal() {
-            const score = calculateCVScore();
-            const html = `
-                <div class="space-y-4">
-                    <div class="bg-royal-950 p-4 rounded-2xl border border-gold-500/30 flex items-center justify-between">
-                        <div>
-                            <h4 class="font-extrabold text-white text-base">المتدرب الطموح</h4>
-                            <p class="text-xs text-gold-300">عضو منصة قصة نجاح | A-Mamdouh Mohamed</p>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-xl font-black text-emerald-400">${score}%</div>
-                            <div class="text-[10px] text-slate-400">قوة الملف</div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h5 class="text-xs font-bold text-gold-300 mb-2">الشهادات والمهارات المعتمدة داخل المنصة:</h5>
-                        <div class="space-y-2">
-                            ${appState.completedCourses.map(c => `
-                                <div class="bg-royal-800/80 border border-emerald-500/30 px-3 py-2 rounded-xl flex items-center justify-between text-xs">
-                                    <span class="font-bold text-white"><i class="fa-solid fa-certificate text-gold-400 ml-1.5"></i>${c}</span>
-                                    <span class="text-[10px] text-emerald-300 font-bold">موثّق</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-
-                    <p class="text-[11px] text-slate-400 bg-royal-950/60 p-3 rounded-xl">
-                        💡 كلما أتممت كورساً جديداً من تبويب <strong>"الكورسات"</strong>، تُضاف مهاراته تلقائياً هنا وتزداد فرص قبولك في الشركات.
-                    </p>
-                </div>
-            `;
-            openModal('السيرة الذاتية الذكية (Smart Portfolio)', html);
-        }
-
-        // Initial Boot
-        window.onload = () => {
-            renderApp();
-        };
-    </script>
+    // التشغيل المبدئي
+    renderChips();
+    renderContent();
+  </script>
 </body>
 </html>
