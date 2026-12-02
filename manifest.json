@@ -1,0 +1,21 @@
+{
+  "name": "منصة مسار - Masar Platform",
+  "short_name": "منصة مسار",
+  "description": "منصة مجانية 100% للكورسات العملية، التوظيف المباشر، واكتشاف مواهب كرة القدم",
+  "start_url": "/masar/",
+  "scope": "/masar/",
+  "display": "standalone",
+  "background_color": "#0a192f",
+  "theme_color": "#0a192f",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
