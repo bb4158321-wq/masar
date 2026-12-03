@@ -3,105 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة مسار | طريقك للتعلم والعمل واكتشاف المواهب</title>
+  <title>منصة مسار — مجانية 100%</title>
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f4f7f6;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --text: #111827;
+      --muted: #4b5563;
       --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #f59e0b;
-      --border: #e2e8f0;
+      --border: #d1d5db;
     }
     body.dark {
       --bg: #0f172a;
       --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #14b8a6;
-      --primary-dark: #0d9488;
-      --accent: #fbbf24;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --primary: #2dd4bf;
       --border: #334155;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); transition: 0.3s; line-height: 1.7; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
     header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff; padding: 18px 20px; position: sticky; top: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background: var(--primary);
+      color: #ffffff;
+      padding: 18px 20px;
     }
-    header h1 { margin: 0; font-size: 1.5rem; }
-    .badge-free { background: var(--accent); color: #000; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
-    .theme-btn {
-      background: rgba(255,255,255,0.2); border: 1px solid #fff; color: #fff;
-      padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: bold;
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
     }
-    nav {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
-      padding: 12px; background: var(--card); border-bottom: 1px solid var(--border);
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
-    nav button {
-      background: transparent; border: 1px solid var(--border); color: var(--text);
-      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s;
+    .badge {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
     }
-    nav button.active, nav button:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .container { max-width: 1050px; margin: 25px auto; padding: 0 16px; }
-    .hero {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 25px; text-align: center; margin-bottom: 25px;
-    }
-    .hero h2 { margin-top: 0; color: var(--primary); }
-    .section { display: none; }
-    .section.active { display: block; animation: fadeIn 0.3s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-    .card h3 { margin-top: 0; color: var(--primary); }
-    .tag { display: inline-block; background: rgba(20,184,166,0.15); color: var(--primary); padding: 2px 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 8px; }
     .btn {
-      display: inline-block; background: var(--primary); color: #fff; text-decoration: none;
-      padding: 10px 16px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; margin-top: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
     }
-    .btn:hover { background: var(--primary-dark); }
-    input, select, textarea {
-      width: 100%; padding: 10px; margin: 8px 0 14px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    header .btn {
+      background: #ffffff;
+      color: #0f766e;
+      font-weight: bold;
     }
-    .highlight-box {
-      border-right: 4px solid var(--accent); background: rgba(245,158,11,0.08);
-      padding: 14px; border-radius: 8px; margin-bottom: 18px;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
-    footer { text-align: center; padding: 25px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 40px; }
+    h1, h2, h3 { margin-top: 0; }
+    h2 { color: var(--primary); }
+    ul { margin: 8px 0 0; padding-right: 20px; }
+    li { margin-bottom: 6px; }
+    .muted { color: var(--muted); }
   </style>
-  <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="Gemini_Generated_Image_fto8wifto8wifto8.jpg">
-<meta name="theme-color" content="#0f766e">
 </head>
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
-</script>
 <body>
+  <header>
+    <div class="wrap top-bar">
+      <div>
+        <h1 style="margin:0 0 4px;">منصة مسار</h1>
+        <span class="badge">مجانية 100% — بدون اشتراكات أو استغلال</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" onclick="toggleTheme()">تبديل الوضع الليلي/النهاري</button>
+        <a class="btn" href="https://www.youtube.com/channel/UC79IVjoubs5cjPuE9j0RGCQ" target="_blank" rel="noopener">قناة يوتيوب</a>
+      </div>
+    </div>
+  </header>
 
-<header>
-  <div>
-    <h1>منصة مسار <span class="badge-free">مجانية 100%</span></h1>
-    <small>التعليم المستمر • التوظيف • المكتبة • التربية • اكتشاف المواهب</small>
-<a href="https://www.youtube.com/channel/UC79IVjoubs5cjPuE9j0RGCQ" target="_blank" style="background-color: #FF0000; color: #ffffff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; box-shadow: 0 2px 6px rgba(0,0,0,0.25);">
-    ▶ قناتنا على يوتيوب
-  </a>
-  </a>
-  </div>
-  <button class="theme-btn" onclick="toggleTheme()">تبديل المظهر 🌓</button>
-</header>
+  <main class="wrap">
+    <section id="platform-pillars" class="card">
+      <h2>🧭 أقسام منصة مسار الأساسية</h2>
+      <p class="muted">كل خدمات المنصة متاحة للجميع مجاناً بالكامل في مكان واحد:</p>
+      <ul>
+        <li><strong>💼 التوظيف والعمل الحر:</strong> ربط الباحثين عن عمل بالوظائف الحقيقية وفرص العمل الحر بدون رسوم أو سماسرة.</li>
+        <li><strong>🏭 دليل المصانع والشركات:</strong> تعريف بالقطاعات والمنشآت الإنتاجية والخدمية لتسهيل الوصول للفرص.</li>
+        <li><strong>📚 المكتبة وكتاب «قصة كفاح ونجاح»:</strong> قراءة وتنمية الذات من خلال التجارب الواقعية والصبر والعمل المستمر.</li>
+        <li><strong>👨‍👩‍👧‍👦 تربية الأبناء وتعليمهم:</strong> أساليب عملية ومجانية لتأسيس الأطفال لغوياً وتربوياً بوعي واتزان.</li>
+        <li><strong>⚽ اكتشاف مواهب كرة القدم:</strong> توجيه وتدريب وتقييم مجاني للاعبين في مصر للوصول للفرص والأندية بشكل منظم.</li>
+      </ul>
+    </section>
 
-<nav>
-  <button class="active" onclick="showTab('football', this)">⚽ المواهب الرياضية</button>
-  <button onclick="showTab('courses', this)">🎓 الكورسات
+    <section id="articles" class="card">
+      <h2>📝 مقالات وكورسات منصة مسار</h2>
+      <p class="muted">مقالات عملية ومجانية 100% لدعم الزوار والمتعلمين في مصر وخارجها.</p>
+
+      <article class="card" style="margin-bottom:14px;">
+        <h3>⚽ إزاي موهبة الكورة في مصر تقدم صح وتوصل للأندية مجاناً؟</h3>
+        <p>مواهب كتير في مصر بتضيع فرصتها بسبب التصوير غير الواضح أو الاعتماد على وسطاء يستغلون حلم اللاعب. في <strong>منصة مسار</strong> نساعدك بخطوات واضحة ومجانية:</p>
+        <ul>
+          <li><strong>فيديو واضح ومباشر:</strong> تصوير أساسيات اللعب (الاستلام والتسليم، المراوغة، التسديد، والتحرك بدون كرة) في إضاءة واضحة وزاوية تكشف حركتك كاملة.</li>
+          <li><strong>تقييم الجاهزية والعقلية:</strong> الانضباط والالتزام بالتدريب المستمر أهم من لقطة واحدة.</li>
+          <li><strong>الربط والتوجيه المجاني:</strong> إرشاد تدريبي وفني مجاني على المنصة وقناتنا على يوتيوب لتجهيز اللاعب لعرض موهبته بشكل منظم.</li>
+        </ul>
+      </article>
+
+      <article class="card" style="margin-bottom:14px;">
+        <h3>📚 من أول خطوة.. إزاي الكفاح والمنهجية يصنعوا فرق حقيقي؟</h3>
+        <p>من مكتبة <strong>منصة مسار</strong> وكتاب <strong>«قصة كفاح ونجاح»</strong>: النجاح الحقيقي تراكم خطوات صغيرة مستمرة مع هدف واضح وصبر وقت تأخر النتائج.</p>
+        <ul>
+          <li><strong>الاستمرارية أهم من الاندفاع المؤقت:</strong> الروتين اليومي البسيط هو اللي بيوصّلك حتى لو الحماس قلّ.</li>
+          <li><strong>تعلّم مهارة وطبّقها فوراً:</strong> التطبيق العملي على أرض الواقع هو اللي بيحوّل المعلومة لخبرة حقيقية.</li>
+        </ul>
+      </article>
+
+      <article class="card" style="margin-bottom:0;">
+        <h3>🎓 خريطة الكورسات المجانية في منصة مسار: 11 مساراً متاحاً وترقبوا 40 كورساً إضافياً!</h3>
+        <p>كل الكورسات في <strong>منصة مسار</strong> مجانية 100% ومصممة لتمنحك مهارة عملية أو حرفة حقيقية تطور بيها نفسك أو تبدأ بيها مصدر دخل بعد فضل الله:</p>
+        <ul>
+          <li><strong>البرمجة، الهواتف، والكمبيوتر:</strong> كورس البرمجة من البداية حتى الاحتراف، صيانة الكمبيوتر وأنظمة ويندوز، وصيانة وبرمجة الهواتف.</li>
+          <li><strong>المحتوى والإعلانات الممولة:</strong> صناعة المحتوى الرقمي من البداية حتى وصول أول دفعة لك، وكورس الإعلانات الممولة لفهم استهداف الجمهور وقراءة النتائج ورفع كفاءة الصرف بعد فضل الله.</li>
+          <li><strong>الحرف والمهن العملية:</strong> تعليم الخياطة والتفصيل من البداية حتى الاحتراف بأبسط وأسهل طريقة، كورس التمريض، وكورس ميكب أرتيست بكل تفاصيله حتى الاحتراف.</li>
+          <li><strong>الذات والأسرة:</strong> التنمية البشرية وتطوير الذات، تعليم الأطفال الإنجليزي واللغات، وتربية الأطفال.</li>
+          <li><strong>وترقبوا باقي الكورسات:</strong> هذه أول 11 كورساً، ولسه معانا <strong>40 كورساً إضافياً</strong> هينزلوا تباعاً في <strong>منصة مسار</strong> — تابعوا المنصة وقناتنا على يوتيوب أول بأول.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+    }
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+  </script>
+</body>
+</html>
