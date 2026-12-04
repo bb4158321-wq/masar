@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدونة منصة مسار</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #16202a;
+      --muted: #5c6b7a;
+      --accent: #0f6cbd;
+      --border: #e2e8f0;
+    }
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; padding: 16px; transition: 0.25s; }
+    .container { max-width: 900px; margin: auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    header h1 { font-size: 1.4rem; color: var(--accent); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button, a.btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .post {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .post h2 { font-size: 1.1rem; }
+    .post p { color: var(--muted); font-size: 0.95rem; }
+    .tag { display: inline-block; font-size: 0.8rem; color: var(--accent); font-weight: bold; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>مدونة منصة مسار</h1>
+        <p style="color: var(--muted); font-size: 0.9rem;">مقالات عملية مجانية 100% في التطوير، الكورسات، والعمل الحر</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://bb4158321-wq.github.io/masar/">العودة للمنصة</a>
+        <a class="btn" href="https://www.youtube.com/channel/UC79IVjoubs5cjPuE9j0RGCQ" target="_blank">قناة يوتيوب</a>
+        <button onclick="toggleTheme()">تبديل الوضع</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="post">
+        <div>
+          <span class="tag">تجربة ملهمة</span>
+          <h2>من أول خطوة.. إزاي الكفاح والمنهجية يصنعوا فرق حقيقي؟</h2>
+          <p>من مكتبة منصة مسار وكتاب «قصة كفاح ونجاح»: النجاح الحقيقي تراكم خطوات صغيرة مستمرة مع هدف واضح وصبر وقت تأخر النتائج.</p>
+        </div>
+        <a class="btn" href="https://bb4158321-wq.github.io/masar/">تصفح المنصة</a>
+      </article>
+
+      <article class="post">
+        <div>
+          <span class="tag">تعلّم ومهارات</span>
+          <h2>خريطة الكورسات المجانية: 11 مساراً و40 كورساً إضافياً</h2>
+          <p>برمجة، صيانة كمبيوتر وهواتف، صناعة محتوى، إعلانات ممولة، خياطة، تمريض، ميكب أرتيست، تنمية بشرية، لغات أطفال، وتربية أبناء.</p>
+        </div>
+        <a class="btn" href="https://bb4158321-wq.github.io/masar/">اكتشف الكورسات</a>
+      </article>
+
+      <article class="post">
+        <div>
+          <span class="tag">مواهب كرة القدم</span>
+          <h2>إزاي موهبة الكورة في مصر تقدم صح وتوصل للأندية مجاناً؟</h2>
+          <p>تصوير واضح للأساسيات، تقييم الجاهزية والانضباط، وتوجيه وتدريب مجاني بعيداً عن الاستغلال أو السماسرة.</p>
+        </div>
+        <a class="btn" href="https://bb4158321-wq.github.io/masar/">اقرأ التفاصيل</a>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>
