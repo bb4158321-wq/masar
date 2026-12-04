@@ -3,115 +3,509 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مدونة منصة مسار</title>
+  <title>مدونة ومتجر منصة مسار</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #16202a;
-      --muted: #5c6b7a;
-      --accent: #0f6cbd;
-      --border: #e2e8f0;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-glow: rgba(2, 132, 199, 0.18);
+      --accent: #0ea5e9;
+      --border: #cbd5e1;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     }
+
     body.dark {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #070d19;
+      --surface: rgba(15, 23, 42, 0.88);
+      --surface-2: rgba(30, 41, 59, 0.72);
       --text: #f8fafc;
       --muted: #94a3b8;
+      --primary: #22d3ee;
+      --primary-glow: rgba(34, 211, 238, 0.22);
       --accent: #38bdf8;
-      --border: #334155;
+      --border: rgba(148, 163, 184, 0.22);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.7; padding: 16px; transition: 0.25s; }
-    .container { max-width: 900px; margin: auto; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: auto;
+    }
+
     header {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
+      border-radius: 18px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .badge-free {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      background: var(--primary-glow);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #06101c;
+      font-weight: bold;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    body:not(.dark) .btn {
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-    header h1 { font-size: 1.4rem; color: var(--accent); }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    button, a.btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 15px;
-      border-radius: 8px;
-      cursor: pointer;
-      text-decoration: none;
-      font-size: 0.9rem;
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .post {
-      background: var(--card);
+
+    .filter-pill {
+      background: var(--surface-2);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: 0.2s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: bold;
+    }
+
+    body.dark .filter-pill.active {
+      color: #06101c;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      max-width: 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
     }
-    .post h2 { font-size: 1.1rem; }
-    .post p { color: var(--muted); font-size: 0.95rem; }
-    .tag { display: inline-block; font-size: 0.8rem; color: var(--accent); font-weight: bold; margin-bottom: 4px; }
+
+    .card-top-strip {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary), #6366f1);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cat-tag {
+      background: var(--primary-glow);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    .price-tag {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      padding: 0 18px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-body p {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .copy-note {
+      width: 100%;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>مدونة منصة مسار</h1>
-        <p style="color: var(--muted); font-size: 0.9rem;">مقالات عملية مجانية 100% في التطوير، الكورسات، والعمل الحر</p>
+        <div class="brand-title">مدونة ومتجر منصة مسار</div>
+        <div class="brand-sub">مقالات عملية، كتب رقمية، وكورسات مهارية بوضوح وسهولة</div>
+        <span class="badge-free">منصة مسار • محتوى حر وواضح بدون استغلال</span>
       </div>
-      <div class="actions">
-        <a class="btn" href="https://bb4158321-wq.github.io/masar/">العودة للمنصة</a>
-        <a class="btn" href="https://www.youtube.com/channel/UC79IVjoubs5cjPuE9j0RGCQ" target="_blank">قناة يوتيوب</a>
-        <button onclick="toggleTheme()">تبديل الوضع</button>
+      <div class="header-actions">
+        <a class="btn secondary" href="https://bb4158321-wq.github.io/masar/">العودة للمنصة</a>
+        <a class="btn secondary" href="https://www.youtube.com/channel/UC79IVjoubs5cjPuE9j0RGCQ" target="_blank" rel="noopener">قناة يوتيوب</a>
+        <button class="btn" type="button" onclick="toggleTheme()">تبديل الوضع</button>
       </div>
     </header>
 
-    <section class="grid">
-      <article class="post">
-        <div>
-          <span class="tag">تجربة ملهمة</span>
+    <div class="controls-bar">
+      <div class="filters" id="filtersBar">
+        <button class="filter-pill active" type="button" onclick="setFilter('all', this)">الكل</button>
+        <button class="filter-pill" type="button" onclick="setFilter('book', this)">كتب رقمية</button>
+        <button class="filter-pill" type="button" onclick="setFilter('course', this)">الكورسات</button>
+        <button class="filter-pill" type="button" onclick="setFilter('article', this)">مقالات</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن كتاب، كورس، أو مقال..." oninput="applyFilters()" />
+      </div>
+    </div>
+
+    <main class="grid" id="itemsGrid">
+      <article class="card" data-category="book" data-title="قصة كفاح ونجاح كتاب رقمي pdf 120">
+        <div class="card-top-strip"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="cat-tag">كتاب رقمي (PDF)</span>
+            <span class="price-tag">120 ج.م</span>
+          </div>
+          <h2>قصة كفاح ونجاح</h2>
+          <p>تجربة واقعية وخلاصة عملية في الصبر والعمل المستمر وبناء الطريق خطوة بخطوة.</p>
+        </div>
+        <div class="card-footer">
+          <button class="btn secondary" type="button" onclick="openPreview('قصة كفاح ونجاح — معاينة مجانية', 'تقدر تطلع على مقدمة الكتاب وفهرسه المجاني قبل الطلب للتأكد من مناسبته ليك.', 'https://drive.google.com/')">معاينة مجانية</button>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/201000000000?text=مرحباً،%20أريد%20طلب%20كتاب%20قصة%20كفاح%20ونجاح%20(120%20ج.م)">اطلب الكتاب</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="course" data-title="كورس الذكاء الاصطناعي فيديو 300">
+        <div class="card-top-strip"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="cat-tag">كورس فيديو</span>
+            <span class="price-tag">300 ج.م</span>
+          </div>
+          <h2>كورس الذكاء الاصطناعي</h2>
+          <p>شرح تطبيقي لكيفية الاستفادة من أدوات الذكاء الاصطناعي في الإنتاجية والعمل وصناعة الأفكار.</p>
+        </div>
+        <div class="card-footer">
+          <button class="btn secondary" type="button" onclick="openPreview('كورس الذكاء الاصطناعي — معاينة مجانية', 'شاهد درس تمهيدي مجاني يوضح محاور الكورس وكيف تطبق الأدوات خطوة بخطوة.', 'https://drive.google.com/')">معاينة مجانية</button>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/201000000000?text=مرحباً،%20أريد%20حجز%20كورس%20الذكاء%20الاصطناعي%20(300%20ج.م)">اشترك الآن</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="course" data-title="كورس صناعة المحتوى فيديو 300">
+        <div class="card-top-strip"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="cat-tag">كورس فيديو</span>
+            <span class="price-tag">300 ج.م</span>
+          </div>
+          <h2>كورس صناعة المحتوى</h2>
+          <p>بناء محتوى واضح ومفيد، اختيار الأفكار، وتنظيم النشر المستمر للوصول للجمهور بثبات.</p>
+        </div>
+        <div class="card-footer">
+          <button class="btn secondary" type="button" onclick="openPreview('كورس صناعة المحتوى — معاينة مجانية', 'اطّلع على نظرة عامة مجانية حول خطة الكورس وأسس كتابة وتقديم المحتوى.', 'https://drive.google.com/')">معاينة مجانية</button>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/201000000000?text=مرحباً،%20أريد%20حجز%20كورس%20صناعة%20المحتوى%20(300%20ج.م)">اشترك الآن</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="course" data-title="كورس الخياطة والتفصيل فيديو 300">
+        <div class="card-top-strip"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="cat-tag">كورس فيديو</span>
+            <span class="price-tag">300 ج.م</span>
+          </div>
+          <h2>كورس الخياطة والتفصيل</h2>
+          <p>تعلم أساسيات الخياطة والتفصيل بأسلوب مبسط وعملي من البداية للتطبيق الفعلي.</p>
+        </div>
+        <div class="card-footer">
+          <button class="btn secondary" type="button" onclick="openPreview('كورس الخياطة والتفصيل — معاينة مجانية', 'جرّب درس معاينة مجاني للتعرّف على أسلوب الشرح والخطوات العملية في الكورس.', 'https://drive.google.com/')">معاينة مجانية</button>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/201000000000?text=مرحباً،%20أريد%20حجز%20كورس%20الخياطة%20(300%20ج.م)">اشترك الآن</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="article" data-title="من أول خطوة الكفاح والمنهجية نجاح">
+        <div class="card-top-strip"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="cat-tag">مقال • قصة كفاح</span>
+            <span>قراءة 4 دقائق</span>
+          </div>
           <h2>من أول خطوة.. إزاي الكفاح والمنهجية يصنعوا فرق حقيقي؟</h2>
-          <p>من مكتبة منصة مسار وكتاب «قصة كفاح ونجاح»: النجاح الحقيقي تراكم خطوات صغيرة مستمرة مع هدف واضح وصبر وقت تأخر النتائج.</p>
+          <p>التراكم اليومي البسيط والالتزام الهادئ أهم من الحماس المؤقت عند بناء أي مشروع أو مهارة.</p>
         </div>
-        <a class="btn" href="https://bb4158321-wq.github.io/masar/">تصفح المنصة</a>
+        <div class="card-footer">
+          <button class="btn" type="button" onclick="openArticle('من أول خطوة.. إزاي الكفاح والمنهجية يصنعوا فرق حقيقي؟', 'النجاح الحقيقي لا يأتي بضربة حظ واحدة، بل بتراكم خطوات صغيرة يومية واضحة مع صبر حقيقي وقت تأخر النتائج.\n\nعندما تبني روتيناً بسيطاً يناسب ظروفك وأدواتك المتاحة، وتطبّق ما تتعلمه خطوة بخطوة، تصبح التقدمية عادة ثابتة وليس مجرد لحظة حماس عابرة.')">قراءة المقال كاملاً</button>
+        </div>
       </article>
 
-      <article class="post">
-        <div>
-          <span class="tag">تعلّم ومهارات</span>
-          <h2>خريطة الكورسات المجانية: 11 مساراً و40 كورساً إضافياً</h2>
-          <p>برمجة، صيانة كمبيوتر وهواتف، صناعة محتوى، إعلانات ممولة، خياطة، تمريض، ميكب أرتيست، تنمية بشرية، لغات أطفال، وتربية أبناء.</p>
+      <article class="card" data-category="article" data-title="خريطة الكورسات المهارات والتطوير">
+        <div class="card-top-strip"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="cat-tag">مقال • مهارات</span>
+            <span>قراءة 5 دقائق</span>
+          </div>
+          <h2>كيف تختار المهارة المناسبة لوقتك وهدفك؟</h2>
+          <p>قارن بين المهارات الرقمية والعملية وابدأ بمسار واحد واضح حتى تتقنه قبل الانتقال لغيره.</p>
         </div>
-        <a class="btn" href="https://bb4158321-wq.github.io/masar/">اكتشف الكورسات</a>
-      </article>
-
-      <article class="post">
-        <div>
-          <span class="tag">مواهب كرة القدم</span>
-          <h2>إزاي موهبة الكورة في مصر تقدم صح وتوصل للأندية مجاناً؟</h2>
-          <p>تصوير واضح للأساسيات، تقييم الجاهزية والانضباط، وتوجيه وتدريب مجاني بعيداً عن الاستغلال أو السماسرة.</p>
+        <div class="card-footer">
+          <button class="btn" type="button" onclick="openArticle('كيف تختار المهارة المناسبة لوقتك وهدفك؟', 'تعدد الخيارات قد يشتت البداية؛ لذلك اختر مهارة واحدة تناسب وقتك المتاح وطبيعة الأدوات التي تملكها.\n\nالتركيز على التطبيق العملي وإنجاز مخرجات حقيقية هو أسرع طريق لبناء الثقة والخبرة.')">قراءة المقال كاملاً</button>
         </div>
-        <a class="btn" href="https://bb4158321-wq.github.io/masar/">اقرأ التفاصيل</a>
       </article>
-    </section>
-  </div>
+    </main>
 
-  <script>
-    function toggleTheme() {
-      document.body.classList.toggle("dark");
-    }
-  </script>
-</body>
-</html>
+    <footer>
+      <div class="footer-links">
+        <a href="https://bb4158321-wq.github.io/masar/">منصة مسار</a>
+        <a href="https://bb4158321-wq.github.io/masar/blog.html">المدونة</a>
+        <a href="https://www.youtube.com/channel/UC79IVjoubs5cjPuE9j0RGCQ" target="_blank" rel="noopener">يوتيوب</a>
+      </div>
+
+      <div class="social-icons" aria-label="روابط التواصل">
+        <a class="social-btn" href="https://facebook.com" target="_blank" rel="noopener" title="فيسبوك" aria-label="فيسبوك">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v7h3v-7h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+        </a>
+        <a class="social-btn" href="https://t.me" target="_blank" rel="noopener" title="تيليجرام" aria-label="تيليجرام">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.5 10.8c-1.3.5-1.3 1.2-.2 1.6l4.9 1.5 11.3-7.1c.5-.3 1-.1.6.2l-9.1 8.2-.3 4.9c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9L22.8 4.8c.3-1.2-.4-1.7-1.3-1.3z"/></svg>
+        </a>
+        <a class="social-btn" href="https://www.youtube.com/channel/UC79IVjoubs5cjPuE9j0RGCQ" target="_blank" rel="noopener" title="يوتيوب" aria-label="يوتيوب">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2.1C17.8 4.6 12 4.6 12 4.6s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2.1A30.4 30.4 0 0 0 2 12a30.4 30.4 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2.1c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2.1A30.4 30.4 0 0 0 22 12a30.4 30.4 0 0
